@@ -24,15 +24,21 @@
     background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;
     transition:background .4s ease,color .4s ease;
   }
+
+  /* Animated background blobs */
   .bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
   .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 18s ease-in-out infinite}
   .blob.b1{width:420px;height:420px;background:var(--accent);top:-120px;left:-100px}
   .blob.b2{width:380px;height:380px;background:var(--accent-2);bottom:-120px;right:-80px;animation-delay:-6s}
   .blob.b3{width:300px;height:300px;background:var(--accent-3);top:45%;left:55%;animation-delay:-11s}
   @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-50px) scale(1.15)}}
+
+  /* Scroll progress bar */
   #progress{position:fixed;top:0;left:0;height:3px;width:0;
     background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
     z-index:1000;box-shadow:0 0 12px var(--glow);transition:width .1s linear}
+
+  /* Navbar */
   nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
     padding:14px 6vw;background:rgba(10,14,26,.75);backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);transition:background .4s}
@@ -51,6 +57,8 @@
     width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:1.1rem;
     display:grid;place-items:center;transition:transform .25s,box-shadow .25s}
   .theme-btn:hover{transform:rotate(20deg) scale(1.08);box-shadow:0 0 18px var(--glow)}
+
+  /* Hero */
   header{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;padding:60px 6vw;position:relative}
   .avatar{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;
@@ -69,14 +77,19 @@
   @keyframes blink{50%{opacity:0}}
   .hero-badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
   .badge{padding:7px 16px;border-radius:999px;font-size:.82rem;font-weight:600;
-    background:var(--card-2);border:1px solid var(--line);color:var(--muted);transition:all .3s}
+    background:var(--card-2);border:1px solid var(--line);color:var(--muted);
+    transition:all .3s}
   .badge:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-3px);
     box-shadow:0 6px 20px var(--glow)}
+
+  /* Sections */
   section{padding:80px 6vw;max-width:1100px;margin:0 auto}
   .sec-title{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:12px}
   .sec-title::before{content:'';width:6px;height:1.1em;border-radius:3px;
     background:linear-gradient(180deg,var(--accent),var(--accent-2))}
   .sec-sub{color:var(--muted);margin-bottom:36px;font-size:.95rem}
+
+  /* Cards */
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;
     margin-bottom:18px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;
     position:relative;overflow:hidden}
@@ -93,13 +106,16 @@
   .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .tag{font-size:.75rem;padding:4px 12px;border-radius:999px;background:var(--card-2);
     border:1px solid var(--line);color:var(--muted);font-weight:600}
+
+  /* Certificates grid */
   .cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
   .cert{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;
     display:flex;flex-direction:column;gap:8px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
     position:relative;overflow:hidden}
   .cert:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 0 1px var(--glow)}
   .cert .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));margin-bottom:6px;transition:transform .4s}
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));margin-bottom:6px;
+    transition:transform .4s}
   .cert:hover .icon{transform:rotate(-10deg) scale(1.1)}
   .cert h4{font-size:1rem}
   .cert .issuer{color:var(--muted);font-size:.82rem}
@@ -110,30 +126,39 @@
     transition:all .3s;text-align:center;font-family:inherit}
   .view-btn:hover{background:linear-gradient(135deg,var(--accent),var(--accent-2));
     color:#fff;border-color:transparent;box-shadow:0 8px 22px var(--glow)}
+
+  /* Stats */
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:30px}
   .stat{text-align:center;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:16px}
   .stat .num{font-size:2rem;font-weight:800;
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
     -webkit-background-clip:text;background-clip:text;color:transparent}
   .stat .lbl{color:var(--muted);font-size:.82rem;margin-top:4px}
+
+  /* Reveal animations */
   .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
   .reveal.visible{opacity:1;transform:translateY(0)}
   .reveal.from-left{transform:translateX(-50px)}
   .reveal.from-right{transform:translateX(50px)}
   .reveal.from-left.visible,.reveal.from-right.visible{transform:translateX(0)}
+
+  /* Contact section */
   #contact{padding-top:40px}
   .contact-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:26px;align-items:start}
   @media(max-width:860px){.contact-layout{grid-template-columns:1fr}}
+
   .info-card{background:var(--card);border:1px solid var(--line);border-radius:18px;
     padding:24px;margin-bottom:16px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
   .info-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 14px 38px rgba(0,0,0,.35),0 0 0 1px var(--glow)}
   .info-card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));margin-bottom:14px;transition:transform .4s}
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));margin-bottom:14px;
+    transition:transform .4s}
   .info-card:hover .ic{transform:rotate(-10deg) scale(1.1)}
   .info-card h3{font-size:1rem;margin-bottom:4px}
   .info-card p{color:var(--muted);font-size:.86rem;word-break:break-word}
   .info-card a{color:var(--accent);text-decoration:none;font-weight:600}
   .info-card a:hover{text-decoration:underline}
+
   .form-card{background:var(--card);border:1px solid var(--line);border-radius:22px;
     padding:34px;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .form-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;
@@ -142,6 +167,7 @@
   @keyframes slideGrad{0%{background-position:0% 0}100%{background-position:200% 0}}
   .form-card h2{font-size:1.35rem;margin-bottom:6px}
   .form-card .sub{color:var(--muted);font-size:.88rem;margin-bottom:26px}
+
   .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
   .chip{padding:8px 16px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;
     background:var(--card-2);border:1px solid var(--line);color:var(--muted);
@@ -149,11 +175,14 @@
   .chip:hover{color:var(--text);border-color:var(--accent);transform:translateY(-2px)}
   .chip.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));
     color:#fff;border-color:transparent;box-shadow:0 6px 20px var(--glow)}
+
   .field{position:relative;margin-bottom:22px}
-  .field input,.field textarea{width:100%;padding:16px 14px 8px;border-radius:12px;
+  .field input,.field textarea{
+    width:100%;padding:16px 14px 8px;border-radius:12px;
     background:var(--card-2);border:1.5px solid var(--line);color:var(--text);
     font-family:inherit;font-size:.95rem;outline:none;
-    transition:border-color .3s,box-shadow .3s,background .3s}
+    transition:border-color .3s,box-shadow .3s,background .3s;
+  }
   .field textarea{resize:vertical;min-height:130px;padding-top:20px}
   .field label{position:absolute;left:14px;top:14px;color:var(--muted);font-size:.95rem;
     pointer-events:none;transition:all .25s cubic-bezier(.2,.8,.2,1);background:transparent;padding:0 4px}
@@ -161,7 +190,8 @@
   .field input:focus + label,.field textarea:focus + label,
   .field input.filled + label,.field textarea.filled + label{
     top:-9px;left:10px;font-size:.72rem;color:var(--accent);font-weight:700;
-    background:var(--card);padding:0 6px}
+    background:var(--card);padding:0 6px;
+  }
   .field.error input,.field.error textarea{border-color:var(--error);
     box-shadow:0 0 0 4px rgba(248,113,113,.15);animation:shake .4s}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -169,18 +199,22 @@
   .field.error .err-msg{display:block}
   .char-count{text-align:right;font-size:.74rem;color:var(--muted);margin-top:6px}
   .char-count.warn{color:var(--accent)}
+
   .submit-btn{width:100%;padding:16px;border:none;border-radius:12px;cursor:pointer;
     font-family:inherit;font-size:1rem;font-weight:700;color:#fff;position:relative;
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
     background-size:200% 100%;transition:background-position .5s,transform .25s,box-shadow .3s;
     box-shadow:0 10px 30px var(--glow)}
-  .submit-btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 14px 40px var(--glow)}
+  .submit-btn:hover{background-position:100% 0;transform:translateY(-2px);
+    box-shadow:0 14px 40px var(--glow)}
   .submit-btn:active{transform:translateY(0) scale(.98)}
   .submit-btn:disabled{opacity:.6;cursor:not-allowed}
   .spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);
     border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;
     vertical-align:middle;margin-right:8px}
   @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Success overlay */
   .success-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);
     display:grid;place-items:center;z-index:2000;opacity:0;pointer-events:none;
     transition:opacity .4s;padding:20px}
@@ -193,7 +227,8 @@
   .check-circle circle{fill:none;stroke:var(--success);stroke-width:4;
     stroke-dasharray:283;stroke-dashoffset:283;animation:drawCircle .7s ease forwards}
   .check-circle path{fill:none;stroke:var(--success);stroke-width:5;stroke-linecap:round;
-    stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:drawCheck .4s ease .6s forwards}
+    stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;
+    animation:drawCheck .4s ease .6s forwards}
   @keyframes drawCircle{to{stroke-dashoffset:0}}
   @keyframes drawCheck{to{stroke-dashoffset:0}}
   .success-box h3{font-size:1.4rem;margin-bottom:8px;color:var(--success)}
@@ -203,10 +238,15 @@
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
     box-shadow:0 8px 24px var(--glow);transition:transform .25s}
   .success-box button:hover{transform:translateY(-2px)}
+
   .confetti{position:fixed;width:10px;height:10px;z-index:2500;pointer-events:none;
     animation:confettiFall 1.4s ease-out forwards}
-  @keyframes confettiFall{0%{transform:translate(0,0) rotate(0);opacity:1}
-    100%{transform:translate(var(--tx),var(--ty)) rotate(720deg);opacity:0}}
+  @keyframes confettiFall{
+    0%{transform:translate(0,0) rotate(0);opacity:1}
+    100%{transform:translate(var(--tx),var(--ty)) rotate(720deg);opacity:0}
+  }
+
+  /* Modal */
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);
     display:none;place-items:center;z-index:2000;padding:20px;animation:fadeIn .25s}
   .modal.open{display:grid}
@@ -218,6 +258,8 @@
   .modal-box p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
   .modal-close{padding:10px 22px;border-radius:10px;border:none;cursor:pointer;font-weight:700;
     font-family:inherit;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+
+  /* Back to top */
   #top-btn{position:fixed;bottom:26px;right:26px;width:46px;height:46px;border-radius:50%;
     border:none;cursor:pointer;font-size:1.2rem;color:#fff;z-index:150;
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
@@ -225,8 +267,10 @@
     transition:all .35s;pointer-events:none}
   #top-btn.show{opacity:1;transform:translateY(0);pointer-events:auto}
   #top-btn:hover{transform:translateY(-4px) scale(1.08)}
+
   footer{text-align:center;padding:40px 6vw;color:var(--muted);font-size:.85rem;
     border-top:1px solid var(--line)}
+
   @media(max-width:640px){
     .nav-links{display:none}
     section{padding:56px 5vw}
@@ -283,7 +327,9 @@
   <div class="card reveal from-left">
     <h3>Diploma in Computer Science Engineering</h3>
     <div class="meta">Government Polytechnic, Gaya, Bihar · Expected 2027</div>
-    <ul><li>Focus on programming, data structures, networking, and web technologies.</li></ul>
+    <ul>
+      <li>Focus on programming, data structures, networking, and web technologies.</li>
+    </ul>
   </div>
 </section>
 
@@ -305,6 +351,7 @@
 <section id="certifications">
   <h2 class="sec-title reveal">Certifications &amp; Achievements</h2>
   <p class="sec-sub reveal">Verified credentials</p>
+
   <div class="card reveal">
     <h3>IT Essentials</h3>
     <div class="meta">Cisco Networking Academy · Government Polytechnic Gaya · Nov 14, 2025</div>
@@ -313,8 +360,12 @@
       <li>Network configuration, troubleshooting, virtualization, cloud computing.</li>
       <li>Host, data, and network security fundamentals.</li>
     </ul>
-    <div class="tags"><span class="tag">PC Hardware</span><span class="tag">Networking</span><span class="tag">Security</span><span class="tag">Cloud</span></div>
+    <div class="tags">
+      <span class="tag">PC Hardware</span><span class="tag">Networking</span>
+      <span class="tag">Security</span><span class="tag">Cloud</span>
+    </div>
   </div>
+
   <div class="card reveal">
     <h3>HTML Training</h3>
     <div class="meta">Spoken Tutorial · EduPyramids, IIT Bombay · Aug 7, 2026</div>
@@ -323,6 +374,7 @@
       <li>Built static web pages using HTML5 elements and semantic markup.</li>
     </ul>
   </div>
+
   <div class="card reveal">
     <h3>Kushal Yuva Program (KYP)</h3>
     <div class="meta">Bihar Skill Development Mission &amp; SCVT · Jan 29, 2025</div>
@@ -339,14 +391,26 @@
   <h2 class="sec-title reveal">Projects &amp; Interests</h2>
   <p class="sec-sub reveal">Things I've built and explored</p>
   <div class="cert-grid">
-    <div class="cert reveal"><div class="icon">🌐</div><h4>Personal Portfolio</h4>
-      <p class="issuer">Built a responsive resume website using pure HTML/CSS (this site!).</p></div>
-    <div class="cert reveal"><div class="icon">🐍</div><h4>Python Mini Projects</h4>
-      <p class="issuer">Developed console-based calculators and file-handling utilities during training.</p></div>
-    <div class="cert reveal"><div class="icon">🔧</div><h4>PC Assembly &amp; Troubleshooting</h4>
-      <p class="issuer">Practical experience from IT Essentials lab work.</p></div>
-    <div class="cert reveal"><div class="icon">🚀</div><h4>Interests</h4>
-      <p class="issuer">Full-stack web development, networking, and IT support roles.</p></div>
+    <div class="cert reveal">
+      <div class="icon">🌐</div>
+      <h4>Personal Portfolio</h4>
+      <p class="issuer">Built a responsive resume website using pure HTML/CSS (this site!).</p>
+    </div>
+    <div class="cert reveal">
+      <div class="icon">🐍</div>
+      <h4>Python Mini Projects</h4>
+      <p class="issuer">Developed console-based calculators and file-handling utilities during training.</p>
+    </div>
+    <div class="cert reveal">
+      <div class="icon">🔧</div>
+      <h4>PC Assembly &amp; Troubleshooting</h4>
+      <p class="issuer">Practical experience from IT Essentials lab work.</p>
+    </div>
+    <div class="cert reveal">
+      <div class="icon">🚀</div>
+      <h4>Interests</h4>
+      <p class="issuer">Full-stack web development, networking, and IT support roles.</p>
+    </div>
   </div>
 </section>
 
@@ -357,20 +421,361 @@
     <div class="cert reveal"><div class="icon">📄</div><h4>HTML Training</h4>
       <div class="issuer">Spoken Tutorial · IIT Bombay</div><div class="date">Aug 7, 2026</div>
       <button class="view-btn" onclick="openModal('HTML Training','Spoken Tutorial · IIT Bombay','Aug 7, 2026')">View Certificate</button></div>
+
     <div class="cert reveal"><div class="icon">🐍</div><h4>Python Industrial Training</h4>
       <div class="issuer">TechSharthi Academy</div><div class="date">Jun – Jul 2026</div>
       <button class="view-btn" onclick="openModal('Python Industrial Training','TechSharthi Academy','Jun – Jul 2026')">View Certificate</button></div>
+
     <div class="cert reveal"><div class="icon">🖥️</div><h4>IT Essentials</h4>
       <div class="issuer">Cisco Networking Academy</div><div class="date">Nov 14, 2025</div>
       <button class="view-btn" onclick="openModal('IT Essentials','Cisco Networking Academy','Nov 14, 2025')">View Certificate</button></div>
+
     <div class="cert reveal"><div class="icon">🖥️</div><h4>IT Essentials (Completion)</h4>
       <div class="issuer">Govt. Polytechnic Gaya</div><div class="date">Nov 12, 2025</div>
       <button class="view-btn" onclick="openModal('IT Essentials (Completion)','Govt. Polytechnic Gaya','Nov 12, 2025')">View Certificate</button></div>
+
     <div class="cert reveal"><div class="icon">🎓</div><h4>Kushal Yuva Program</h4>
       <div class="issuer">Bihar Skill Development Mission</div><div class="date">Jan 29, 2025</div>
       <button class="view-btn" onclick="openModal('Kushal Yuva Program','Bihar Skill Development Mission','Jan 29, 2025')">View Certificate</button></div>
+
     <div class="cert reveal"><div class="icon">💻</div><h4>BS-CIT</h4>
       <div class="issuer">Information Technology</div><div class="score">71.55% · Jan 2025</div>
       <button class="view-btn" onclick="openModal('BS-CIT','Information Technology','71.55% · Jan 2025')">View Certificate</button></div>
+
     <div class="cert reveal"><div class="icon">🗣️</div><h4>BS-CLS</h4>
-      <div class="issuer">Language Skills</div><div class="score">83.40% · Jan
+      <div class="issuer">Language Skills</div><div class="score">83.40% · Jan 2025</div>
+      <button class="view-btn" onclick="openModal('BS-CLS','Language Skills','83.40% · Jan 2025')">View Certificate</button></div>
+
+    <div class="cert reveal"><div class="icon">🤝</div><h4>BS-CSS</h4>
+      <div class="issuer">Soft Skills</div><div class="score">84.20% · Jan 2025</div>
+      <button class="view-btn" onclick="openModal('BS-CSS','Soft Skills','84.20% · Jan 2025')">View Certificate</button></div>
+  </div>
+</section>
+
+<!-- CONTACT / QUERY SECTION -->
+<section id="contact">
+  <h2 class="sec-title reveal">Have a query? Let's talk.</h2>
+  <p class="sec-sub reveal">Questions about projects, collaboration, internships, or just want to say hello — drop a message and I'll get back to you soon.</p>
+
+  <div class="contact-layout">
+    <div>
+      <div class="info-card reveal">
+        <div class="ic">📧</div>
+        <h3>Email</h3>
+        <p><a href="mailto:ritikkumar@example.com">ritikkumar@example.com</a></p>
+      </div>
+      <div class="info-card reveal">
+        <div class="ic">📍</div>
+        <h3>Location</h3>
+        <p>Gaya, Bihar, India</p>
+      </div>
+      <div class="info-card reveal">
+        <div class="ic">⏱️</div>
+        <h3>Response Time</h3>
+        <p>Usually within 24–48 hours</p>
+      </div>
+      <div class="info-card reveal">
+        <div class="ic">💬</div>
+        <h3>Open to</h3>
+        <p>Internships, freelance projects, collaborations, and learning opportunities.</p>
+      </div>
+    </div>
+
+    <div class="form-card reveal">
+      <h2>Send a message</h2>
+      <p class="sub">Fill in the details below — all fields are required.</p>
+
+      <form id="queryForm" novalidate>
+        <div class="chips" id="chips">
+          <span class="chip active" data-value="General Query">General Query</span>
+          <span class="chip" data-value="Project">Project</span>
+          <span class="chip" data-value="Collaboration">Collaboration</span>
+          <span class="chip" data-value="Feedback">Feedback</span>
+        </div>
+        <input type="hidden" name="subject" id="subjectInput" value="General Query">
+
+        <div class="field" id="f-name">
+          <input type="text" id="name" name="name" placeholder=" " autocomplete="name" required>
+          <label for="name">Your Name</label>
+          <div class="err-msg">Please enter your name.</div>
+        </div>
+
+        <div class="field" id="f-email">
+          <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required>
+          <label for="email">Email Address</label>
+          <div class="err-msg">Please enter a valid email address.</div>
+        </div>
+
+        <div class="field" id="f-message">
+          <textarea id="message" name="message" placeholder=" " maxlength="500" required></textarea>
+          <label for="message">Your Message</label>
+          <div class="err-msg">Please write a message (at least 10 characters).</div>
+          <div class="char-count" id="charCount">0 / 500</div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Send Message ✨</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Ritik Kumar · Computer Science Engineering Student · Bihar, India</footer>
+
+<button id="top-btn" aria-label="Back to top">↑</button>
+
+<!-- Certificate modal -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 id="mTitle"></h3>
+    <p id="mSub"></p>
+    <p style="color:var(--muted);font-size:.82rem">Replace this modal with your actual certificate image or PDF link.</p>
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<!-- Success overlay -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="check-circle">
+      <svg viewBox="0 0 100 100" width="82" height="82">
+        <circle cx="50" cy="50" r="45"></circle>
+        <path d="M30 52 L44 66 L72 36"></path>
+      </svg>
+    </div>
+    <h3>Message Sent!</h3>
+    <p>Thanks for reaching out — Ritik will get back to you soon.</p>
+    <button onclick="closeSuccess()">Awesome!</button>
+  </div>
+</div>
+
+<script>
+/* ---------- Scroll progress + back to top ---------- */
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progress.style.width = pct + '%';
+  document.getElementById('top-btn').classList.toggle('show', h.scrollTop > 400);
+});
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.style.transitionDelay = (i % 6) * 80 + 'ms';
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- Typing effect ---------- */
+const roles = [
+  'Computer Science Engineering (Diploma) Student',
+  'Python Programmer',
+  'Web Development Enthusiast',
+  'IT Support & Networking Learner'
+];
+const typedEl = document.getElementById('typedText');
+let rIdx = 0, cIdx = 0, deleting = false;
+(function type() {
+  const current = roles[rIdx];
+  typedEl.textContent = deleting ? current.slice(0, --cIdx) : current.slice(0, ++cIdx);
+  if (!deleting && cIdx === current.length) {
+    setTimeout(() => { deleting = true; type(); }, 1800);
+  } else if (deleting && cIdx === 0) {
+    deleting = false;
+    rIdx = (rIdx + 1) % roles.length;
+    setTimeout(type, 350);
+  } else {
+    setTimeout(type, deleting ? 40 : 75);
+  }
+})();
+
+/* ---------- Animated counters ---------- */
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.count, suffix = el.dataset.suffix || '';
+    let cur = 0;
+    const step = Math.max(1, target / 45);
+    const tick = () => {
+      cur = Math.min(target, cur + step);
+      el.textContent = Math.round(cur) + suffix;
+      if (cur < target) requestAnimationFrame(tick);
+    };
+    tick();
+    counterIO.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => counterIO.observe(el));
+
+/* ---------- Theme toggle ---------- */
+const themeBtn = document.getElementById('themeBtn');
+const saved = localStorage.getItem('rk-theme');
+if (saved) document.documentElement.dataset.theme = saved;
+themeBtn.textContent = document.documentElement.dataset.theme === 'light' ? '☀️' : '🌙';
+themeBtn.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('rk-theme', next);
+  themeBtn.textContent = next === 'light' ? '☀️' : '🌙';
+});
+
+/* ---------- Active nav link ---------- */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const navIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => navIO.observe(s));
+
+/* ---------- Certificate modal ---------- */
+function openModal(title, issuer, date) {
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mSub').textContent = issuer + ' · ' + date;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target.id === 'modal') closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ---------- Back to top ---------- */
+document.getElementById('top-btn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ================= CONTACT FORM ================= */
+
+/* Subject chips */
+const subjectInput = document.getElementById('subjectInput');
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    subjectInput.value = chip.dataset.value;
+  });
+});
+
+/* Floating label "filled" state */
+document.querySelectorAll('.field input, .field textarea').forEach(el => {
+  const sync = () => el.classList.toggle('filled', el.value.trim() !== '');
+  el.addEventListener('input', sync);
+  el.addEventListener('blur', sync);
+});
+
+/* Char counter */
+const messageEl = document.getElementById('message');
+const charCount = document.getElementById('charCount');
+messageEl.addEventListener('input', () => {
+  const n = messageEl.value.length;
+  charCount.textContent = n + ' / 500';
+  charCount.classList.toggle('warn', n > 450);
+});
+
+/* Validation */
+function setError(fieldId, hasError) {
+  document.getElementById(fieldId).classList.toggle('error', hasError);
+}
+function validate() {
+  let ok = true;
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('message').value.trim();
+
+  const nameBad = name.length < 2;
+  setError('f-name', nameBad); if (nameBad) ok = false;
+
+  const emailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  setError('f-email', emailBad); if (emailBad) ok = false;
+
+  const msgBad = msg.length < 10;
+  setError('f-message', msgBad); if (msgBad) ok = false;
+
+  return ok;
+}
+['name','email','message'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    document.getElementById('f-' + id).classList.remove('error');
+  });
+});
+
+/* Submit */
+const form = document.getElementById('queryForm');
+const submitBtn = document.getElementById('submitBtn');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!validate()) return;
+
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<span class="spinner"></span>Sending...';
+
+  // 👇 To receive real emails: sign up free at formspree.io and paste your form ID below
+  const FORMSPREE_ID = 'your-form-id';
+
+  try {
+    if (FORMSPREE_ID !== 'your-form-id') {
+      await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+    } else {
+      await new Promise(r => setTimeout(r, 1100)); // demo delay
+    }
+    showSuccess();
+    form.reset();
+    document.querySelectorAll('.field input, .field textarea').forEach(el => el.classList.remove('filled'));
+    charCount.textContent = '0 / 500';
+  } catch (err) {
+    alert('Something went wrong. Please try again or email directly.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = 'Send Message ✨';
+  }
+});
+
+/* Success + confetti */
+const overlay = document.getElementById('successOverlay');
+function showSuccess() {
+  overlay.classList.add('show');
+  burstConfetti();
+}
+function closeSuccess() {
+  overlay.classList.remove('show');
+}
+
+function burstConfetti() {
+  const colors = ['#38bdf8','#818cf8','#22d3ee','#34d399','#f472b6','#fbbf24'];
+  const rect = document.querySelector('.success-box').getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.background = colors[i % colors.length];
+    c.style.left = cx + 'px';
+    c.style.top = cy + 'px';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 80 + Math.random() * 180;
+    c.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+    c.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+    c.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 1500);
+  }
+}
+
+overlay.addEventListener('click', e => { if (e.target === overlay) closeSuccess(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSuccess(); });
+</script>
+</body>
+</html>
